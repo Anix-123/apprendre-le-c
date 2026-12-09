@@ -162,22 +162,21 @@ function checkAnswer(quiz, button) {
   const answer = Number(question.dataset.answer);
   const options = [...question.querySelectorAll(".opt")];
   const result = question.querySelector(".q-result");
-  options.forEach((option) => (option.disabled = true));
-
-  let score = Number(quiz.dataset.score) + 1;
   const right = Number(button.dataset.index) === answer;
+
+  options.forEach((option) => (option.disabled = true));
+  result.hidden = false;
 
   if (right) {
     button.classList.add("good");
     result.textContent = "Bonne réponse.";
   } else {
-    score -= 1;
     button.classList.add("bad");
     options[answer].classList.add("good");
     result.textContent = "Non. La bonne réponse est : " + options[answer].textContent;
   }
-  result.hidden = false;
 
+  const score = Number(quiz.dataset.score) + (right ? 1 : 0);
   const answered = Number(quiz.dataset.answered) + 1;
   quiz.dataset.score = score;
   quiz.dataset.answered = answered;

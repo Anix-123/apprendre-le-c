@@ -68,6 +68,8 @@ body {
   text-decoration: none;
 }
 
+.top-link + .top-link { margin-left: 0; }
+
 .top-link:hover { text-decoration: underline; }
 
 /* Layout */
@@ -239,6 +241,18 @@ pre code {
 .exercise h3 { margin: 0 0 8px; }
 .exercise p { margin: 0; }
 
+.solution { margin: 10px 0 0; font-size: 0.9rem; }
+
+.exercise .solution { margin: 10px 0 0; }
+
+.solution a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.solution a:hover { text-decoration: underline; }
+
 .pager {
   display: flex;
   flex-wrap: wrap;
@@ -265,7 +279,7 @@ pre code {
   color: #fff;
 }
 
-/* Simple page (install guide) */
+/* Simple page (install guide, solutions) */
 .page {
   max-width: 760px;
   padding-top: 40px;
@@ -295,6 +309,8 @@ pre code {
 .page li { margin-bottom: 6px; }
 
 .page a { color: var(--accent); }
+
+.page .solution { margin: 0 0 8px; }
 
 .back {
   margin-top: 36px;

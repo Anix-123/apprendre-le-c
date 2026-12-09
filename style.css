@@ -193,6 +193,8 @@ body {
 
 .panel p { margin: 0 0 16px; }
 
+.panel a { color: var(--accent); }
+
 .panel ul {
   margin: 0 0 16px;
   padding-left: 20px;

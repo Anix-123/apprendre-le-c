@@ -239,11 +239,10 @@ pre code {
 }
 
 .exercise h3 { margin: 0 0 8px; }
+
 .exercise p { margin: 0; }
 
 .solution { margin: 10px 0 0; font-size: 0.9rem; }
-
-.exercise .solution { margin: 10px 0 0; }
 
 .solution a {
   color: var(--accent);
@@ -389,6 +388,117 @@ pre code {
 
 .back a { text-decoration: none; }
 
+/* Online compiler */
+.compiler { max-width: 900px; }
+
+.note {
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.examples { margin-top: 24px; }
+
+.examples label {
+  margin-right: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.examples select {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 7px 9px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.field-label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.editor,
+.stdin {
+  width: 100%;
+  padding: 16px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  tab-size: 4;
+}
+
+.editor {
+  min-height: 340px;
+  resize: vertical;
+  white-space: pre;
+}
+
+.stdin {
+  min-height: 70px;
+  resize: vertical;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.editor:focus,
+.stdin:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 8px;
+}
+
+.run {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.run:hover:not(:disabled) { background: #0b5f59; }
+
+.run:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.status {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.out {
+  min-height: 110px;
+  margin: 0 0 18px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.out.error { color: #ffb4b4; }
+
 /* Footer */
 .foot {
   border-top: 1px solid var(--line);
@@ -434,4 +544,6 @@ pre code {
   .top-in { flex-wrap: wrap; gap: 6px 14px; }
 
   .top-link { margin-left: 0; }
+
+  .editor { min-height: 260px; }
 }

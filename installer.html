@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installer un compilateur C — Apprendre le C</title>
+<meta name="description" content="Installer un compilateur C sur Windows, macOS et Linux. Commandes exactes et test simple.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">C<span>·</span>l'essentiel</a>
+    <p class="tag">Installer un compilateur</p>
+  </div>
+</header>
+
+<div class="wrap page">
+  <p class="kicker">Avant de commencer</p>
+  <h1>Installer un compilateur C</h1>
+  <p>Un compilateur traduit ton code C en programme. Il en faut un pour lancer les exemples du cours. Choisis ton système. Les commandes sont exactes : copie-les.</p>
+
+  <h3>Windows</h3>
+  <p>Il y a deux méthodes. La première est la plus simple.</p>
+  <p><strong>Méthode 1 : w64devkit</strong></p>
+  <ol>
+    <li>Ouvre <a href="https://github.com/skeeto/w64devkit/releases">github.com/skeeto/w64devkit/releases</a>.</li>
+    <li>Télécharge le fichier <code>w64devkit-x.y.z.zip</code>.</li>
+    <li>Décompresse-le, par exemple dans <code>C:\w64devkit</code>.</li>
+    <li>Ouvre le dossier et lance <code>w64devkit.exe</code>. Une fenêtre de commande s'ouvre.</li>
+    <li>Tape <code>gcc --version</code>. Une ligne avec un numéro de version s'affiche.</li>
+  </ol>
+  <p><strong>Méthode 2 : MSYS2</strong></p>
+  <p>Installe MSYS2 depuis <a href="https://www.msys2.org">msys2.org</a>. Ouvre la fenêtre « MSYS2 UCRT64 » et lance :</p>
+  <pre><code>pacman -Syu
+pacman -S mingw-w64-ucrt-x86_64-gcc
+gcc --version</code></pre>
+
+  <h3>macOS</h3>
+  <p>macOS a déjà les outils. Ouvre le Terminal et lance :</p>
+  <pre><code>xcode-select --install</code></pre>
+  <p>Une fenêtre s'ouvre. Clique sur « Installer » et attends la fin. Puis vérifie :</p>
+  <pre><code>clang --version</code></pre>
+  <p>Sur macOS, le compilateur s'appelle <code>clang</code>. La commande <code>gcc</code> marche aussi : elle lance <code>clang</code>.</p>
+
+  <h3>Linux</h3>
+  <p>Debian, Ubuntu, Mint :</p>
+  <pre><code>sudo apt update
+sudo apt install build-essential
+gcc --version</code></pre>
+  <p>Fedora :</p>
+  <pre><code>sudo dnf install gcc</code></pre>
+  <p>Arch :</p>
+  <pre><code>sudo pacman -S gcc</code></pre>
+
+  <h3>Le test simple</h3>
+  <p>Crée un fichier <code>bonjour.c</code> avec ce code :</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Ça marche !\n");
+    return 0;
+}</code></pre>
+  <p>Compile et lance :</p>
+  <pre><code>gcc bonjour.c -o bonjour
+./bonjour</code></pre>
+  <p>Sur Windows, dans l'invite de commande, lance le fichier <code>.exe</code> :</p>
+  <pre><code>gcc bonjour.c -o bonjour.exe
+.\bonjour.exe</code></pre>
+  <p>Tu dois voir <code>Ça marche !</code>. Si tu vois ce texte, tout est prêt.</p>
+
+  <h3>Si ça ne marche pas</h3>
+  <ul>
+    <li>« gcc : command not found » : le compilateur n'est pas installé, ou la fenêtre de commande est ancienne. Ferme-la et ouvre-en une nouvelle.</li>
+    <li>« Permission denied » sur macOS ou Linux : tape <code>chmod +x bonjour</code>, puis relance.</li>
+    <li>Une erreur avec un numéro de ligne : le code a une faute. Lis la ligne indiquée.</li>
+  </ul>
+
+  <p class="back"><a href="index.html">← Retour au cours</a></p>
+</div>
+
+<footer class="foot">
+  <p>Un cours court, fait pour pratiquer. Licence GPL-3.0.</p>
+</footer>
+
+</body>
+</html>

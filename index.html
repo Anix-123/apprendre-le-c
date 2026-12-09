@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apprendre le C — l'essentiel</title>
+<meta name="description" content="Cours de C pour débutants : 12 chapitres, des exemples et des exercices. Seulement l'essentiel.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <p class="brand">C<span>·</span>l'essentiel</p>
+    <p class="tag">Cours de C pour débutants</p>
+  </div>
+</header>
+
+<div class="wrap layout">
+
+<aside class="side">
+  <p class="side-title">12 chapitres</p>
+  <ol class="chapters" id="chapters">
+    <li><button class="chapter active" data-target="c1">Premier programme</button></li>
+    <li><button class="chapter" data-target="c2">Variables et types</button></li>
+    <li><button class="chapter" data-target="c3">Calculs et opérateurs</button></li>
+    <li><button class="chapter" data-target="c4">Conditions</button></li>
+    <li><button class="chapter" data-target="c5">Boucles</button></li>
+    <li><button class="chapter" data-target="c6">Fonctions</button></li>
+    <li><button class="chapter" data-target="c7">Tableaux</button></li>
+    <li><button class="chapter" data-target="c8">Chaînes de caractères</button></li>
+    <li><button class="chapter" data-target="c9">Pointeurs</button></li>
+    <li><button class="chapter" data-target="c10">Structures</button></li>
+    <li><button class="chapter" data-target="c11">Fichiers</button></li>
+    <li><button class="chapter" data-target="c12">Projets et erreurs</button></li>
+  </ol>
+  <div class="progress">
+    <p><span id="pcount">1</span> / 12 lus</p>
+    <div class="bar"><span id="pbar"></span></div>
+  </div>
+  <p class="hint">Commence au chapitre 1. Avance dans l'ordre. Tape les exemples toi-même.</p>
+</aside>
+
+<main class="main" id="main">
+
+<section class="panel active" id="c1">
+  <p class="kicker">Chapitre 1</p>
+  <h1>Ton premier programme</h1>
+  <p>C est un langage compilé. Tu écris un fichier texte, puis un programme le traduit en code machine. Ensuite tu lances le fichier obtenu.</p>
+  <p>Installe un compilateur, par exemple GCC. Puis crée le fichier <code>main.c</code> :</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Bonjour !\n");
+    return 0;
+}</code></pre>
+  <p>Compile et lance le programme :</p>
+  <pre><code>gcc main.c -o main
+./main</code></pre>
+  <p>La ligne <code>#include &lt;stdio.h&gt;</code> donne accès à <code>printf</code>. La fonction <code>main</code> est le point de départ. <code>\n</code> passe à la ligne. <code>return 0</code> dit que le programme a réussi.</p>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Chaque instruction finit par un point-virgule.</li>
+    <li>Le code va entre accolades.</li>
+    <li>Après chaque changement, compile de nouveau.</li>
+    <li>Un message d'erreur donne la ligne à corriger.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Affiche ton prénom sur une ligne, puis ta ville sur une autre ligne.</p>
+  </div>
+  <div class="pager"><button data-goto="c2">Chapitre suivant : variables</button></div>
+</section>
+
+<section class="panel" id="c2">
+  <p class="kicker">Chapitre 2</p>
+  <h1>Variables et types</h1>
+  <p>Une variable garde une valeur en mémoire. Tu choisis un type. Les trois types de base suffisent pour commencer : <code>int</code> (nombre entier), <code>double</code> (nombre à virgule), <code>char</code> (un caractère).</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age = 17;
+    double taille = 1.75;
+    char initiale = 'A';
+
+    printf("Age : %d ans\n", age);
+    printf("Taille : %.2f m\n", taille);
+    printf("Initiale : %c\n", initiale);
+    return 0;
+}</code></pre>
+  <p>Chaque type a son format : <code>%d</code> pour un <code>int</code>, <code>%f</code> pour un <code>double</code>, <code>%c</code> pour un <code>char</code>.</p>
+  <p>Pour lire une valeur tapée par l'utilisateur, utilise <code>scanf</code> :</p>
+  <pre><code>int note;
+printf("Ta note : ");
+scanf("%d", &amp;note);</code></pre>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Déclare une variable avant de l'utiliser.</li>
+    <li>Le nom ne contient pas d'espace. Exemple : <code>note_finale</code>.</li>
+    <li>Devant la variable de <code>scanf</code>, mets toujours <code>&amp;</code>.</li>
+    <li>Une valeur non initialisée est imprévisible.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Demande l'âge et la taille avec <code>scanf</code>. Affiche-les dans une phrase.</p>
+  </div>
+  <div class="pager"><button data-goto="c1">Retour</button><button data-goto="c3">Suivant : calculs</button></div>
+</section>
+
+<section class="panel" id="c3">
+  <p class="kicker">Chapitre 3</p>
+  <h1>Calculs et opérateurs</h1>
+  <p>Les opérateurs de base sont <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> et <code>%</code> (le reste d'une division).</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int a = 7;
+    int b = 2;
+
+    printf("%d\n", a / b);            /* 3 */
+    printf("%.1f\n", (double)a / b);   /* 3.5 */
+    printf("%d\n", a % b);            /* 1 */
+    return 0;
+}</code></pre>
+  <p>Attention : avec deux <code>int</code>, la division garde la partie entière. <code>7 / 2</code> donne <code>3</code>. Convertis en <code>double</code> pour obtenir un résultat exact.</p>
+  <p>Raccourcis utiles : <code>i++</code> ajoute 1, <code>x += 5</code> ajoute 5.</p>
+  <p>Les comparaisons donnent vrai ou faux : <code>==</code> (égal), <code>!=</code> (différent), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>.</p>
+  <h3>À retenir</h3>
+  <ul>
+    <li><code>%</code> sert souvent à tester un nombre pair.</li>
+    <li><code>==</code> compare. <code>=</code> affecte une valeur.</li>
+    <li>Une division par zéro arrête le programme.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Demande un nombre de secondes (exemple 3725). Affiche les heures, les minutes et les secondes : 1 h 2 min 5 s.</p>
+  </div>
+  <div class="pager"><button data-goto="c2">Retour</button><button data-goto="c4">Suivant : conditions</button></div>
+</section>
+
+<section class="panel" id="c4">
+  <p class="kicker">Chapitre 4</p>
+  <h1>Conditions</h1>
+  <p>Une condition choisit le code à exécuter. <code>if</code> teste. <code>else if</code> ajoute un autre cas. <code>else</code> prend le reste.</p>
+  <pre><code>int note = 15;
+
+if (note &gt;= 16) {
+    printf("Très bien\n");
+} else if (note &gt;= 12) {
+    printf("Bien\n");
+} else if (note &gt;= 10) {
+    printf("Passable\n");
+} else {
+    printf("Insuffisant\n");
+}</code></pre>
+  <p>Tu peux combiner plusieurs tests : <code>&amp;&amp;</code> (et), <code>||</code> (ou), <code>!</code> (non). Exemple : <code>if (age &gt;= 16 &amp;&amp; age &lt; 18)</code>.</p>
+  <p>Pour un choix entre des valeurs fixes, <code>switch</code> est plus clair :</p>
+  <pre><code>switch (choix) {
+    case 1:
+        printf("Nouvelle partie\n");
+        break;
+    case 2:
+        printf("Bye\n");
+        break;
+    default:
+        printf("Choix inconnu\n");
+}</code></pre>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Chaque <code>if</code> a besoin de parenthèses et d'accolades.</li>
+    <li>Un <code>=</code> à la place de <code>==</code> change la variable et casse le test.</li>
+    <li>Dans un <code>switch</code>, n'oublie pas <code>break</code>.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Lis un nombre entier. Dis s'il est pair ou impair. Puis dis s'il est positif, négatif ou nul.</p>
+  </div>
+  <div class="pager"><button data-goto="c3">Retour</button><button data-goto="c5">Suivant : boucles</button></div>
+</section>
+
+<section class="panel" id="c5">
+  <p class="kicker">Chapitre 5</p>
+  <h1>Boucles</h1>
+  <p>Une boucle répète du code. <code>for</code> sert quand tu connais le nombre de tours.</p>
+  <pre><code>int somme = 0;
+
+for (int i = 1; i &lt;= 10; i++) {
+    somme += i;
+}
+printf("Somme : %d\n", somme);</code></pre>
+  <p><code>while</code> sert quand tu ne connais pas le nombre de tours. <code>do while</code> s'exécute au moins une fois.</p>
+  <pre><code>int nombre = 0;
+
+while (nombre &lt;= 0) {
+    printf("Un nombre positif : ");
+    scanf("%d", &amp;nombre);
+}</code></pre>
+  <p><code>break</code> sort de la boucle. <code>continue</code> passe au tour suivant.</p>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Vérifie que la condition devient fausse un jour. Sinon, la boucle ne s'arrête pas.</li>
+    <li>La variable <code>i</code> existe seulement dans la boucle.</li>
+    <li>Une boucle dans une boucle s'appelle un parcours double. Exemple : une table de multiplication.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Affiche la table de 7, de 7 × 1 à 7 × 10, avec <code>for</code>.</p>
+  </div>
+  <div class="pager"><button data-goto="c4">Retour</button><button data-goto="c6">Suivant : fonctions</button></div>
+</section>
+
+<section class="panel" id="c6">
+  <p class="kicker">Chapitre 6</p>
+  <h1>Fonctions</h1>
+  <p>Une fonction range du code sous un nom. Tu l'appelles quand tu veux. Cela évite de répéter le même code.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int addition(int a, int b) {
+    return a + b;
+}
+
+int main(void) {
+    int total = addition(3, 4);
+    printf("%d\n", total);
+    return 0;
+}</code></pre>
+  <p><code>int</code> avant le nom est le type du résultat. Les types entre parenthèses sont les paramètres. <code>return</code> renvoie la valeur. Une fonction sans résultat utilise <code>void</code>.</p>
+  <p>Si tu écris la fonction après <code>main</code>, annonce-la avant : <code>int addition(int a, int b);</code></p>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Une fonction fait une seule chose.</li>
+    <li>Un nom clair vaut un commentaire. Exemple : <code>calculer_moyenne</code>.</li>
+    <li>Les paramètres sont des copies. La fonction ne change pas la variable de l'appelant.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Écris une fonction <code>maximum</code> qui renvoie le plus grand de deux nombres. Puis utilise-la pour trouver le plus grand de trois nombres.</p>
+  </div>
+  <div class="pager"><button data-goto="c5">Retour</button><button data-goto="c7">Suivant : tableaux</button></div>
+</section>
+
+<section class="panel" id="c7">
+  <p class="kicker">Chapitre 7</p>
+  <h1>Tableaux</h1>
+  <p>Un tableau garde plusieurs valeurs du même type. La première case a l'indice 0.</p>
+  <pre><code>int notes[5] = {12, 15, 9, 18, 14};
+int somme = 0;
+
+for (int i = 0; i &lt; 5; i++) {
+    somme += notes[i];
+}
+printf("Moyenne : %.2f\n", (double)somme / 5);</code></pre>
+  <p>La taille est fixe. C détermine la taille à la compilation. Tu peux la garder dans une constante : <code>#define TAILLE 5</code>, puis <code>int notes[TAILLE];</code>.</p>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Les indices vont de 0 à taille - 1.</li>
+    <li>C ne vérifie pas les indices. Une case hors limite abîme la mémoire.</li>
+    <li>Utilise une boucle pour parcourir un tableau, jamais cinq <code>printf</code>.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Remplis un tableau de 6 notes lues avec <code>scanf</code>. Affiche la plus grande, la plus petite et la moyenne.</p>
+  </div>
+  <div class="pager"><button data-goto="c6">Retour</button><button data-goto="c8">Suivant : chaînes</button></div>
+</section>
+
+<section class="panel" id="c8">
+  <p class="kicker">Chapitre 8</p>
+  <h1>Chaînes de caractères</h1>
+  <p>Une chaîne est un tableau de <code>char</code> qui finit par le caractère zéro <code>'\0'</code>. La bibliothèque <code>string.h</code> donne les outils de base.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char nom[20] = "Anix";
+
+    printf("%s : %zu lettres\n", nom, strlen(nom));
+    return 0;
+}</code></pre>
+  <p>Pour lire un mot sans espace, <code>scanf("%s", nom)</code> suffit. Pour une phrase, utilise <code>fgets</code> :</p>
+  <pre><code>char phrase[100];
+fgets(phrase, 100, stdin);</code></pre>
+  <p>Fonctions utiles : <code>strlen</code> (longueur), <code>strcpy</code> (copie), <code>strcmp</code> (compare). <code>strcmp</code> donne 0 quand les deux textes sont égaux.</p>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Garde une case pour le <code>'\0'</code> final.</li>
+    <li>Ne copie pas une chaîne avec <code>=</code>. Utilise <code>strcpy</code>.</li>
+    <li>Ne compare pas une chaîne avec <code>==</code>. Utilise <code>strcmp</code>.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Lis un prénom avec <code>fgets</code>. Affiche « Bonjour, X ! » et le nombre de lettres.</p>
+  </div>
+  <div class="pager"><button data-goto="c7">Retour</button><button data-goto="c9">Suivant : pointeurs</button></div>
+</section>
+
+<section class="panel" id="c9">
+  <p class="kicker">Chapitre 9</p>
+  <h1>Pointeurs</h1>
+  <p>Chaque variable a une adresse en mémoire. Un pointeur garde une adresse.</p>
+  <pre><code>int x = 5;
+int *p = &amp;x;      /* p garde l'adresse de x */
+
+printf("%d\n", *p);  /* 5 : la valeur */
+*p = 20;              /* change x */
+printf("%d\n", x);   /* 20 */</code></pre>
+  <p><code>&amp;</code> donne l'adresse. <code>*</code> lit ou change la valeur à cette adresse.</p>
+  <p>Un pointeur permet à une fonction de changer une variable de l'appelant :</p>
+  <pre><code>void doubler(int *n) {
+    *n = *n * 2;
+}
+
+int main(void) {
+    int valeur = 7;
+    doubler(&amp;valeur);
+    printf("%d\n", valeur);   /* 14 */
+    return 0;
+}</code></pre>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Un pointeur a un type : <code>int *</code> pointe vers un <code>int</code>.</li>
+    <li>Un pointeur non initialisé est dangereux.</li>
+    <li>Un tableau se transmet à une fonction comme un pointeur vers sa première case.</li>
+    <li><code>scanf</code> utilise un pointeur. C'est pour cela qu'on met <code>&amp;</code>.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Écris une fonction <code>tripler</code> qui multiplie par 3 la variable reçue. Appelle-la et affiche le résultat.</p>
+  </div>
+  <div class="pager"><button data-goto="c8">Retour</button><button data-goto="c10">Suivant : structures</button></div>
+</section>
+
+<section class="panel" id="c10">
+  <p class="kicker">Chapitre 10</p>
+  <h1>Structures</h1>
+  <p>Une structure groupe plusieurs valeurs de types différents. Elle décrit un objet.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    char nom[30];
+    int age;
+} Personne;
+
+int main(void) {
+    Personne p = {"Anix", 17};
+    printf("%s a %d ans\n", p.nom, p.age);
+    return 0;
+}</code></pre>
+  <p>Tu peux faire un tableau de structures et le parcourir :</p>
+  <pre><code>Personne groupe[2] = {{"Lina", 16}, {"Sam", 18}};
+
+for (int i = 0; i &lt; 2; i++) {
+    printf("%s, %d ans\n", groupe[i].nom, groupe[i].age);
+}</code></pre>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Le point <code>.</code> lit un champ. Exemple : <code>p.age</code>.</li>
+    <li><code>typedef</code> évite d'écrire <code>struct</code> à chaque fois.</li>
+    <li>Une structure peut contenir une autre structure.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Crée une structure <code>Livre</code> avec un titre et une année. Crée 3 livres et affiche-les avec une boucle.</p>
+  </div>
+  <div class="pager"><button data-goto="c9">Retour</button><button data-goto="c11">Suivant : fichiers</button></div>
+</section>
+
+<section class="panel" id="c11">
+  <p class="kicker">Chapitre 11</p>
+  <h1>Fichiers</h1>
+  <p>Un fichier garde des données après la fin du programme. Tu ouvres le fichier, tu écris ou tu lis, puis tu le fermes.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen("notes.txt", "w");
+
+    if (f == NULL) {
+        printf("Impossible d'ouvrir le fichier\n");
+        return 1;
+    }
+
+    fprintf(f, "Ligne 1\n");
+    fprintf(f, "Ligne 2\n");
+    fclose(f);
+    return 0;
+}</code></pre>
+  <p>Pour lire le fichier, ouvre-le avec <code>"r"</code> et utilise <code>fgets</code> :</p>
+  <pre><code>char ligne[100];
+FILE *f = fopen("notes.txt", "r");
+
+if (f == NULL) {
+    return 1;
+}
+
+while (fgets(ligne, 100, f) != NULL) {
+    printf("%s", ligne);
+}
+fclose(f);</code></pre>
+  <p>Les modes sont <code>"r"</code> (lire), <code>"w"</code> (écrire, efface l'ancien contenu) et <code>"a"</code> (ajouter à la fin).</p>
+  <h3>À retenir</h3>
+  <ul>
+    <li>Teste toujours <code>NULL</code> après <code>fopen</code>.</li>
+    <li>Ferme toujours le fichier avec <code>fclose</code>.</li>
+    <li>Le fichier est créé dans le dossier où tu lances le programme.</li>
+  </ul>
+  <div class="exercise">
+    <h3>Exercice</h3>
+    <p>Écris 3 lignes dans un fichier. Ferme-le. Ouvre-le en lecture et compte les lignes.</p>
+  </div>
+  <div class="pager"><button data-goto="c10">Retour</button><button data-goto="c12">Suivant : projets</button></div>
+</section>
+
+<section class="panel" id="c12">
+  <p class="kicker">Chapitre 12</p>
+  <h1>Projets et erreurs</h1>
+  <p>Tu connais maintenant tout le C essentiel. Voici trois projets pour t'entraîner, du plus simple au plus complet.</p>
+  <h3>1. Calculatrice</h3>
+  <p>Lis deux nombres et un signe (<code>+ - * /</code>). Utilise <code>switch</code> pour choisir l'opération. Affiche le résultat. Prévois la division par zéro.</p>
+  <h3>2. Jeu du nombre</h3>
+  <p>Le programme choisit un nombre au hasard. La personne devine. Réponds « plus grand » ou « plus petit » jusqu'à la bonne réponse. Compte les essais.</p>
+  <pre><code>#include &lt;stdlib.h&gt;
+#include &lt;time.h&gt;
+
+srand(time(NULL));
+int secret = rand() % 100 + 1;</code></pre>
+  <h3>3. Carnet de notes</h3>
+  <p>Une structure <code>Eleve</code> avec un nom et une note. Un tableau de 10 élèves. Un menu : ajouter, afficher, sauver dans un fichier. Ce projet utilise les chapitres 7, 8, 10 et 11.</p>
+  <h3>Erreurs courantes</h3>
+  <ul>
+    <li>Un point-virgule oublié : le compilateur donne la ligne.</li>
+    <li>Un <code>&amp;</code> oublié dans <code>scanf</code> : le programme plante.</li>
+    <li><code>=</code> au lieu de <code>==</code> dans un test.</li>
+    <li>Un indice de tableau hors limite.</li>
+    <li><code>%d</code> avec un <code>double</code> : le résultat est faux.</li>
+    <li>Une variable lue avant d'être remplie.</li>
+    <li><code>\n</code> oublié : tout s'affiche sur une ligne.</li>
+  </ul>
+  <h3>Ensuite</h3>
+  <p>Quand ces trois projets marchent, apprends <code>malloc</code> (mémoire dynamique), les fichiers binaires, les en-têtes <code>.h</code> et un <code>Makefile</code>. Tu auras alors le niveau pour lire du code C réel.</p>
+  <div class="pager"><button data-goto="c11">Retour</button><button data-goto="c1">Revenir au début</button></div>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+  <p>Un cours court, fait pour pratiquer. Licence GPL-3.0. Code sur <a href="https://github.com/Anix-123/apprendre-le-c">GitHub</a>.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

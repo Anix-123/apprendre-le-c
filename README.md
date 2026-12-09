@@ -6,6 +6,8 @@ Un cours de C court et pratique, pour les débutants. Douze chapitres. Des exemp
 
 **Installer un compilateur :** https://anix-123.github.io/apprendre-le-c/installer.html
 
+**Corrigés :** https://anix-123.github.io/apprendre-le-c/corriges.html
+
 ## Pour qui ?
 
 Pour les jeunes qui veulent apprendre la programmation avec un vrai langage. Aucun niveau demandé. Un ordinateur et un compilateur suffisent.
@@ -25,11 +27,13 @@ Pour les jeunes qui veulent apprendre la programmation avec un vrai langage. Auc
 11. Fichiers : `fopen`, `fprintf`, `fgets`, `fclose`
 12. Projets et erreurs courantes
 
-Chaque chapitre a un exemple de code, une liste « À retenir » et un exercice.
+Chaque chapitre a un exemple de code, une liste « À retenir » et un exercice. Chaque exercice a un lien vers son corrigé.
 
-## Installer un compilateur
+## Pages
 
-La page `installer.html` donne les commandes pour Windows, macOS et Linux, puis un test simple.
+- `index.html` : les 12 chapitres
+- `installer.html` : installer un compilateur (Windows, macOS, Linux)
+- `corriges.html` : les 12 corrigés, avec le code complet
 
 ## Utiliser le site
 
@@ -45,7 +49,8 @@ Puis ouvre `http://localhost:8000`.
 
 ```
 index.html     les 12 chapitres
-installer.html installer un compilateur (Windows, macOS, Linux)
+installer.html installer un compilateur
+corriges.html  les corrigés des exercices
 style.css      le style
 script.js      la navigation et la progression de lecture
 ```

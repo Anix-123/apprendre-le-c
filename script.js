@@ -28,7 +28,7 @@ function updateProgress() {
   pbar.style.width = (read.size / total) * 100 + "%";
 }
 
-function show(id) {
+function show(id, scroll = true) {
   const panel = document.getElementById(id);
   if (!panel) return;
 
@@ -38,6 +38,8 @@ function show(id) {
   read.add(id);
   save();
   updateProgress();
+
+  if (!scroll) return;
 
   if (window.innerWidth < 820) {
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -53,5 +55,10 @@ buttons.forEach((button) => {
 document.querySelectorAll("[data-goto]").forEach((button) => {
   button.addEventListener("click", () => show(button.dataset.goto));
 });
+
+const hash = window.location.hash.replace("#", "");
+if (hash && document.getElementById(hash)) {
+  show(hash, false);
+}
 
 updateProgress();

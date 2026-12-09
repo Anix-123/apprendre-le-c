@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corrigés des exercices — Apprendre le C</title>
+<meta name="description" content="Les corrigés des 12 exercices du cours de C, avec le code complet.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">C<span>·</span>l'essentiel</a>
+    <p class="tag">Corrigés des exercices</p>
+  </div>
+</header>
+
+<div class="wrap page">
+  <p class="kicker">Corrigés</p>
+  <h1>Les 12 exercices, corrigés</h1>
+  <p>Voici une solution pour chaque exercice. Le code est complet : copie-le, compile-le et lance-le. Une solution n'est pas la seule bonne. Si ton code donne le bon résultat, il est bon.</p>
+
+  <h3 id="ex1">Exercice 1 — Ton prénom et ta ville</h3>
+  <p>Deux appels à <code>printf</code>, un par ligne.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    printf("Lina\n");
+    printf("Lyon\n");
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c1">← Chapitre 1</a></p>
+
+  <h3 id="ex2">Exercice 2 — Âge et taille</h3>
+  <p>Un <code>int</code> pour l'âge, un <code>double</code> pour la taille. Dans <code>scanf</code>, un <code>double</code> se lit avec <code>%lf</code>.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int age;
+    double taille;
+
+    printf("Ton age : ");
+    scanf("%d", &amp;age);
+
+    printf("Ta taille en metres : ");
+    scanf("%lf", &amp;taille);
+
+    printf("Tu as %d ans et tu mesures %.2f m.\n", age, taille);
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c2">← Chapitre 2</a></p>
+
+  <h3 id="ex3">Exercice 3 — Secondes en heures, minutes, secondes</h3>
+  <p>La division donne les heures. Le reste <code>%</code> donne ce qui reste.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int total, heures, minutes, secondes;
+
+    printf("Nombre de secondes : ");
+    scanf("%d", &amp;total);
+
+    heures = total / 3600;
+    minutes = (total % 3600) / 60;
+    secondes = total % 60;
+
+    printf("%d h %d min %d s\n", heures, minutes, secondes);
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c3">← Chapitre 3</a></p>
+
+  <h3 id="ex4">Exercice 4 — Pair ou impair, puis le signe</h3>
+  <p><code>n % 2 == 0</code> teste la parité. Un second test donne le signe.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    int n;
+
+    printf("Un nombre entier : ");
+    scanf("%d", &amp;n);
+
+    if (n % 2 == 0) {
+        printf("%d est pair.\n", n);
+    } else {
+        printf("%d est impair.\n", n);
+    }
+
+    if (n &gt; 0) {
+        printf("Il est positif.\n");
+    } else if (n &lt; 0) {
+        printf("Il est negatif.\n");
+    } else {
+        printf("Il est nul.\n");
+    }
+
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c4">← Chapitre 4</a></p>
+
+  <h3 id="ex5">Exercice 5 — La table de 7</h3>
+  <p>La boucle va de 1 à 10. <code>7 * i</code> donne le résultat.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    for (int i = 1; i &lt;= 10; i++) {
+        printf("7 x %d = %d\n", i, 7 * i);
+    }
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c5">← Chapitre 5</a></p>
+
+  <h3 id="ex6">Exercice 6 — Le plus grand de trois nombres</h3>
+  <p>Une fonction <code>maximum</code> pour deux nombres. On l'appelle deux fois.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int maximum(int a, int b) {
+    if (a &gt; b) {
+        return a;
+    }
+    return b;
+}
+
+int main(void) {
+    int a, b, c;
+
+    printf("Trois nombres : ");
+    scanf("%d %d %d", &amp;a, &amp;b, &amp;c);
+
+    printf("Le plus grand est %d.\n", maximum(maximum(a, b), c));
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c6">← Chapitre 6</a></p>
+
+  <h3 id="ex7">Exercice 7 — Six notes : plus grande, plus petite, moyenne</h3>
+  <p>On remplit le tableau et on calcule la somme dans la même boucle. Puis une seconde boucle cherche le minimum et le maximum.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+#define TAILLE 6
+
+int main(void) {
+    int notes[TAILLE];
+    int somme = 0;
+
+    for (int i = 0; i &lt; TAILLE; i++) {
+        printf("Note %d : ", i + 1);
+        scanf("%d", &amp;notes[i]);
+        somme += notes[i];
+    }
+
+    int max = notes[0];
+    int min = notes[0];
+
+    for (int i = 1; i &lt; TAILLE; i++) {
+        if (notes[i] &gt; max) max = notes[i];
+        if (notes[i] &lt; min) min = notes[i];
+    }
+
+    printf("Plus grande : %d\n", max);
+    printf("Plus petite : %d\n", min);
+    printf("Moyenne : %.2f\n", (double)somme / TAILLE);
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c7">← Chapitre 7</a></p>
+
+  <h3 id="ex8">Exercice 8 — Bonjour avec <code>fgets</code></h3>
+  <p><code>fgets</code> garde le retour à la ligne. <code>strcspn</code> le trouve, puis on le remplace par <code>'\0'</code>.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(void) {
+    char prenom[50];
+
+    printf("Ton prenom : ");
+    fgets(prenom, 50, stdin);
+
+    prenom[strcspn(prenom, "\n")] = '\0';
+
+    printf("Bonjour, %s !\n", prenom);
+    printf("Ton prenom a %zu lettres.\n", strlen(prenom));
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c8">← Chapitre 8</a></p>
+
+  <h3 id="ex9">Exercice 9 — Tripler avec un pointeur</h3>
+  <p>La fonction reçoit une adresse. <code>*n</code> change la variable de l'appelant.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+void tripler(int *n) {
+    *n = *n * 3;
+}
+
+int main(void) {
+    int valeur = 7;
+
+    tripler(&amp;valeur);
+    printf("%d\n", valeur);   /* 21 */
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c9">← Chapitre 9</a></p>
+
+  <h3 id="ex10">Exercice 10 — Trois livres</h3>
+  <p>Une structure <code>Livre</code>, un tableau de trois livres, une boucle pour l'affichage.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+typedef struct {
+    char titre[50];
+    int annee;
+} Livre;
+
+int main(void) {
+    Livre livres[3] = {
+        {"Le Petit Prince", 1943},
+        {"L'Etranger", 1942},
+        {"Les Miserables", 1862}
+    };
+
+    for (int i = 0; i &lt; 3; i++) {
+        printf("%s (%d)\n", livres[i].titre, livres[i].annee);
+    }
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c10">← Chapitre 10</a></p>
+
+  <h3 id="ex11">Exercice 11 — Écrire, puis compter les lignes</h3>
+  <p>Le premier passage écrit et ferme le fichier. Le second le lit ligne par ligne et compte.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    FILE *f = fopen("notes.txt", "w");
+    if (f == NULL) {
+        printf("Erreur d'ouverture\n");
+        return 1;
+    }
+
+    fprintf(f, "Ligne 1\n");
+    fprintf(f, "Ligne 2\n");
+    fprintf(f, "Ligne 3\n");
+    fclose(f);
+
+    char ligne[100];
+    int compte = 0;
+
+    f = fopen("notes.txt", "r");
+    if (f == NULL) {
+        printf("Erreur d'ouverture\n");
+        return 1;
+    }
+
+    while (fgets(ligne, 100, f) != NULL) {
+        compte++;
+    }
+    fclose(f);
+
+    printf("%d lignes\n", compte);
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c11">← Chapitre 11</a></p>
+
+  <h3 id="ex12">Exercice 12 — La calculatrice</h3>
+  <p>Le premier projet du chapitre 12. <code>switch</code> choisit l'opération. La division par zéro est testée avant le calcul.</p>
+  <pre><code>#include &lt;stdio.h&gt;
+
+int main(void) {
+    double a, b;
+    char op;
+
+    printf("Calcul (exemple 7 * 3) : ");
+    scanf("%lf %c %lf", &amp;a, &amp;op, &amp;b);
+
+    switch (op) {
+        case '+':
+            printf("%.2f\n", a + b);
+            break;
+        case '-':
+            printf("%.2f\n", a - b);
+            break;
+        case '*':
+            printf("%.2f\n", a * b);
+            break;
+        case '/':
+            if (b == 0) {
+                printf("Division par zero impossible.\n");
+            } else {
+                printf("%.2f\n", a / b);
+            }
+            break;
+        default:
+            printf("Operateur inconnu.\n");
+    }
+
+    return 0;
+}</code></pre>
+  <p class="solution"><a href="index.html#c12">← Chapitre 12</a></p>
+
+  <p class="back"><a href="index.html">← Retour au cours</a></p>
+</div>
+
+<footer class="foot">
+  <p>Un cours court, fait pour pratiquer. Licence GPL-3.0.</p>
+</footer>
+
+</body>
+</html>

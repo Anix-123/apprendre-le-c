@@ -4,23 +4,29 @@ const pcount = document.getElementById("pcount");
 const pbar = document.getElementById("pbar");
 const total = panels.length;
 
-let read = new Set();
-
-try {
-  const saved = JSON.parse(localStorage.getItem("c-read") || "[]");
-  if (Array.isArray(saved)) {
-    read = new Set(saved.filter((id) => document.getElementById(id)));
+/* Small storage helpers: the page still works when storage is blocked. */
+function load(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key));
+  } catch (error) {
+    return null;
   }
-} catch (error) {
-  read = new Set();
 }
 
-function save() {
+function save(key, value) {
   try {
-    localStorage.setItem("c-read", JSON.stringify([...read]));
+    localStorage.setItem(key, JSON.stringify(value));
   } catch (error) {
-    /* storage can be blocked: the page still works */
+    /* ignore: the page still works */
   }
+}
+
+/* Reading progress: the ids of the chapters the reader has opened. */
+let read = new Set();
+
+const savedRead = load("c-read");
+if (Array.isArray(savedRead)) {
+  read = new Set(savedRead.filter((id) => document.getElementById(id)));
 }
 
 function updateProgress() {
@@ -36,7 +42,7 @@ function show(id, scroll = true) {
   buttons.forEach((b) => b.classList.toggle("active", b.dataset.target === id));
 
   read.add(id);
-  save();
+  save("c-read", [...read]);
   updateProgress();
 
   if (!scroll) return;
@@ -63,7 +69,8 @@ if (hash && document.getElementById(hash)) {
 
 updateProgress();
 
-/* Quiz. One entry per chapter: [question, [3 answers], index of the good answer] */
+/* Quiz.
+One entry per chapter: [question, [3 answers], index of the good answer] */
 
 const quizzes = {
   c1: [
@@ -139,7 +146,8 @@ function quizHTML(items) {
           <p class="q-text">${index + 1}. ${escapeHTML(question)}</p>
           ${options
             .map(
-              (label, i) => `<button type="button" class="opt" data-index="${i}">${escapeHTML(label)}</button>`
+              (label, i) =>
+                `<button type="button" class="opt" data-index="${i}">${escapeHTML(label)}</button>`
             )
             .join("")}
           <p class="q-result" hidden></p>
@@ -154,33 +162,46 @@ function quizHTML(items) {
     <p class="q-score">Score : 0 / 0</p>`;
 }
 
-function checkAnswer(quiz, button) {
-  const question = button.closest(".q");
-  if (question.dataset.done) return;
-  question.dataset.done = "1";
+/* Saved quiz scores: chapter id -> chosen answer for each question (null = not answered). */
+const savedScores = load("c-quiz");
+const scores =
+  savedScores && typeof savedScores === "object" && !Array.isArray(savedScores)
+    ? savedScores
+    : {};
 
-  const answer = Number(question.dataset.answer);
+function updateScore(quiz) {
+  const done = [...quiz.querySelectorAll(".q[data-done]")];
+  const right = done.filter((q) => q.dataset.chosen === q.dataset.answer).length;
+  quiz.querySelector(".q-score").textContent = `Score : ${right} / ${done.length}`;
+}
+
+function answer(quiz, question, chosen) {
+  const good = Number(question.dataset.answer);
   const options = [...question.querySelectorAll(".opt")];
   const result = question.querySelector(".q-result");
-  const right = Number(button.dataset.index) === answer;
 
+  question.dataset.done = "1";
+  question.dataset.chosen = String(chosen);
   options.forEach((option) => (option.disabled = true));
   result.hidden = false;
 
-  if (right) {
-    button.classList.add("good");
+  if (chosen === good) {
+    options[chosen].classList.add("good");
     result.textContent = "Bonne réponse.";
   } else {
-    button.classList.add("bad");
-    options[answer].classList.add("good");
-    result.textContent = "Non. La bonne réponse est : " + options[answer].textContent;
+    options[chosen].classList.add("bad");
+    options[good].classList.add("good");
+    result.textContent = "Non. La bonne réponse est : " + options[good].textContent;
   }
 
-  const score = Number(quiz.dataset.score) + (right ? 1 : 0);
-  const answered = Number(quiz.dataset.answered) + 1;
-  quiz.dataset.score = score;
-  quiz.dataset.answered = answered;
-  quiz.querySelector(".q-score").textContent = "Score : " + score + " / " + answered;
+  updateScore(quiz);
+}
+
+function saveScores(quiz, id) {
+  scores[id] = [...quiz.querySelectorAll(".q")].map((q) =>
+    q.dataset.done ? Number(q.dataset.chosen) : null
+  );
+  save("c-quiz", scores);
 }
 
 Object.entries(quizzes).forEach(([id, items]) => {
@@ -189,12 +210,17 @@ Object.entries(quizzes).forEach(([id, items]) => {
 
   const quiz = document.createElement("div");
   quiz.className = "quiz";
-  quiz.dataset.score = "0";
-  quiz.dataset.answered = "0";
   quiz.innerHTML = quizHTML(items);
+
   quiz.addEventListener("click", (event) => {
     const button = event.target.closest(".opt");
-    if (button) checkAnswer(quiz, button);
+    if (!button) return;
+
+    const question = button.closest(".q");
+    if (question.dataset.done) return;
+
+    answer(quiz, question, Number(button.dataset.index));
+    saveScores(quiz, id);
   });
 
   const pager = panel.querySelector(".pager");
@@ -203,4 +229,10 @@ Object.entries(quizzes).forEach(([id, items]) => {
   } else {
     panel.appendChild(quiz);
   }
+
+  /* Put back the answers already given before the reload. */
+  const saved = Array.isArray(scores[id]) ? scores[id] : [];
+  [...quiz.querySelectorAll(".q")].forEach((question, index) => {
+    if (Number.isInteger(saved[index])) answer(quiz, question, saved[index]);
+  });
 });

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compilateur C en ligne — Apprendre le C</title>
+<meta name="description" content="Écris du code C et lance-le dans le navigateur. Un vrai compilateur GCC, sans installation.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="index.html">C<span>·</span>l'essentiel</a>
+    <p class="tag">Compilateur en ligne</p>
+    <a class="top-link" href="installer.html">Installer un compilateur</a>
+  </div>
+</header>
+
+<div class="wrap page compiler">
+  <p class="kicker">Pratique</p>
+  <h1>Compilateur C en ligne</h1>
+  <p>Écris ton code. Clique sur <strong>Exécuter</strong>. Le site envoie le code à un serveur public. Ce serveur lance GCC et renvoie le résultat. Tu n'as rien à installer.</p>
+  <p class="note">Le code part vers <code>emkc.org</code>, un service public gratuit. N'écris pas de données personnelles. Pour travailler hors ligne, <a href="installer.html">installe un compilateur</a>.</p>
+
+  <div class="examples">
+    <label for="example">Exemple :</label>
+    <select id="example">
+      <option value="hello">Bonjour</option>
+      <option value="table">Table de 7</option>
+      <option value="pair">Pair ou impair (scanf)</option>
+      <option value="somme">Somme de 1 à n (scanf)</option>
+    </select>
+  </div>
+
+  <label class="field-label" for="code">Ton code C</label>
+  <textarea id="code" class="editor" spellcheck="false" autocapitalize="off" autocorrect="off" wrap="off"></textarea>
+
+  <label class="field-label" for="stdin">Entrée (les valeurs lues par <code>scanf</code>)</label>
+  <textarea id="stdin" class="stdin" spellcheck="false" rows="3" placeholder="Exemple : 12"></textarea>
+
+  <div class="toolbar">
+    <button id="run" class="run" type="button">Exécuter</button>
+    <span id="status" class="status">Prêt.</span>
+  </div>
+
+  <label class="field-label" for="out">Résultat</label>
+  <pre id="out" class="out" aria-live="polite">Le résultat apparaîtra ici.</pre>
+
+  <h3>Comment ça marche</h3>
+  <ol>
+    <li>Le navigateur envoie ton code au serveur.</li>
+    <li>GCC compile le fichier. Une erreur s'affiche avec son numéro de ligne.</li>
+    <li>Si la compilation réussit, le programme reçoit l'entrée et s'exécute.</li>
+    <li>La sortie revient dans la zone Résultat.</li>
+  </ol>
+  <p>Le temps limite est court : 10 secondes pour compiler, 5 secondes pour lancer. Une boucle infinie est arrêtée automatiquement.</p>
+
+  <p class="back"><a href="index.html">← Retour au cours</a></p>
+</div>
+
+<footer class="foot">
+  <p>Un cours court, fait pour pratiquer. Licence GPL-3.0.</p>
+</footer>
+
+<script src="compilateur.js"></script>
+</body>
+</html>

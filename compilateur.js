@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  var API = "https://emkc.org/api/v2/piston/execute";
-  var cVersion = "10.2.0";
+  var API = "https://wandbox.org/api/compile.json";
+  var COMPILER = "gcc-13.2.0-c";
 
   var EXAMPLES = {
     hello: [
@@ -69,15 +69,12 @@
     statusEl.textContent = text;
   }
 
-  fetch("https://emkc.org/api/v2/piston/runtimes")
-    .then(function (r) { return r.json(); })
-    .then(function (list) {
-      var c = list.filter(function (x) { return x.language === "c"; }).pop();
-      if (c) { cVersion = c.version; }
-    })
-    .catch(function () {});
+  function showError(text) {
+    outEl.textContent = text;
+    outEl.classList.add("error");
+  }
 
-  function run() {
+  async function run() {
     var code = codeEl.value;
 
     outEl.classList.remove("error");
@@ -91,54 +88,57 @@
     runBtn.disabled = true;
     setStatus("Compilation en cours…");
 
-    fetch(API, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        language: "c",
-        version: cVersion,
-        files: [{ name: "main.c", content: code }],
-        stdin: stdinEl.value,
-        compile_timeout: 10000,
-        run_timeout: 5000
-      })
-    })
-      .then(function (res) {
-        if (!res.ok) { throw new Error("HTTP " + res.status); }
-        return res.json();
-      })
-      .then(function (data) {
-        var compileErr = data.compile && data.compile.stderr ? data.compile.stderr : "";
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 30000);
 
-        if (compileErr) {
-          outEl.textContent = compileErr;
-          outEl.classList.add("error");
-          setStatus("Erreur de compilation.");
-          return;
-        }
-
-        var r = data.run || {};
-        var text = (r.stdout || "") + (r.stderr || "");
-
-        if (!text) { text = "(Le programme n'a rien affiché.)"; }
-        outEl.textContent = text;
-
-        if (r.signal) {
-          setStatus("Le programme a été arrêté (trop long).");
-        } else if (r.code) {
-          setStatus("Le programme a échoué. Code de sortie : " + r.code + ".");
-        } else {
-          setStatus("Programme terminé.");
-        }
-      })
-      .catch(function () {
-        outEl.textContent = "Impossible de joindre le compilateur en ligne.\nVérifie ta connexion Internet, puis réessaie.\nTu peux aussi installer un compilateur sur ton ordinateur.";
-        outEl.classList.add("error");
-        setStatus("Service injoignable.");
-      })
-      .then(function () {
-        runBtn.disabled = false;
+    try {
+      var res = await fetch(API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          compiler: COMPILER,
+          code: code,
+          stdin: stdinEl.value
+        }),
+        signal: controller.signal
       });
+
+      if (!res.ok) { throw new Error("HTTP " + res.status); }
+
+      var data = await res.json();
+      var compileError = (data.compiler_error || "").trim();
+
+      if (compileError) {
+        showError(data.compiler_error);
+        setStatus("Erreur de compilation.");
+        return;
+      }
+
+      var text = (data.program_output || "") + (data.program_error || "");
+
+      if (!text) {
+        text = (data.compiler_message || "").trim() || "(Le programme n'a rien affiché.)";
+      }
+
+      outEl.textContent = text;
+
+      if (data.status && data.status !== "0") {
+        setStatus("Le programme a échoué. Code de sortie : " + data.status + ".");
+      } else {
+        setStatus("Programme terminé.");
+      }
+    } catch (e) {
+      if (e.name === "AbortError") {
+        showError("Le serveur ne répond pas. Réessaie dans un moment.");
+        setStatus("Délai dépassé.");
+      } else {
+        showError("Impossible de joindre le compilateur en ligne (wandbox.org).\nVérifie ta connexion Internet, puis réessaie.\nTu peux aussi installer un compilateur sur ton ordinateur.");
+        setStatus("Service injoignable.");
+      }
+    } finally {
+      clearTimeout(timer);
+      runBtn.disabled = false;
+    }
   }
 
   runBtn.addEventListener("click", run);

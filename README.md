@@ -1,6 +1,6 @@
 # Apprendre le C — l'essentiel
 
-Un cours de C court et pratique, pour les débutants. Douze chapitres. Des exemples et des exercices. Rien de plus.
+Un cours de C court et pratique, pour les débutants. Douze chapitres. Des exemples, des exercices et un quiz. Rien de plus.
 
 **Site :** https://anix-123.github.io/apprendre-le-c/
 
@@ -27,7 +27,7 @@ Pour les jeunes qui veulent apprendre la programmation avec un vrai langage. Auc
 11. Fichiers : `fopen`, `fprintf`, `fgets`, `fclose`
 12. Projets et erreurs courantes
 
-Chaque chapitre a un exemple de code, une liste « À retenir » et un exercice. Chaque exercice a un lien vers son corrigé.
+Chaque chapitre a un exemple de code, une liste « À retenir », un exercice avec son corrigé et un quiz de 3 questions.
 
 ## Pages
 
@@ -52,10 +52,10 @@ index.html     les 12 chapitres
 installer.html installer un compilateur
 corriges.html  les corrigés des exercices
 style.css      le style
-script.js      la navigation et la progression de lecture
+script.js      la navigation, la progression, les quiz
 ```
 
-La progression est gardée dans le navigateur (`localStorage`).
+La progression est gardée dans le navigateur (`localStorage`). Les quiz sont dans `script.js`. Chaque question a 3 réponses possibles. Un clic donne le résultat et la bonne réponse.
 
 ## Compiler les exemples
 

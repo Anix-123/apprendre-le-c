@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  var API = "https://wandbox.org/api/compile.json";
-  var COMPILER = "gcc-13.2.0-c";
+  var API = "https://godbolt.org/api/compiler/cg132/compile";
+  var ARGS = "-std=c17 -O0 -Wall";
 
   var EXAMPLES = {
     hello: [
@@ -74,6 +74,29 @@
     outEl.classList.add("error");
   }
 
+  /* Le service ajoute des codes de couleur. On les enlève. */
+  function clean(text) {
+    return String(text || "").replace(/\u001b\[[0-9;]*[A-Za-z]/g, "");
+  }
+
+  /* Le service renvoie des morceaux de texte. On les colle. */
+  function asText(parts) {
+    var text = "";
+    if (!parts) {
+      return text;
+    }
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      text += typeof part === "string" ? part : (part && part.text) || "";
+    }
+    return text;
+  }
+
+  function serviceDown() {
+    showError("Le compilateur en ligne ne répond pas. Réessaie plus tard ou installe GCC sur ton ordinateur.");
+    setStatus("Service injoignable.");
+  }
+
   async function run() {
     var code = codeEl.value;
 
@@ -89,51 +112,93 @@
     setStatus("Compilation en cours…");
 
     var controller = new AbortController();
-    var timer = setTimeout(function () { controller.abort(); }, 30000);
+    var timer = setTimeout(function () { controller.abort(); }, 40000);
 
     try {
       var res = await fetch(API, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
         body: JSON.stringify({
-          compiler: COMPILER,
-          code: code,
-          stdin: stdinEl.value
+          source: code,
+          options: {
+            userArguments: ARGS,
+            executeParameters: {
+              args: [],
+              stdin: stdinEl.value
+            },
+            filters: {
+              execute: true,
+              intel: false,
+              demangle: false,
+              labels: false,
+              directives: false,
+              commentOnly: false,
+              trim: false
+            }
+          }
         }),
         signal: controller.signal
       });
 
-      if (!res.ok) { throw new Error("HTTP " + res.status); }
+      if (!res.ok) {
+        serviceDown();
+        return;
+      }
 
       var data = await res.json();
-      var compileError = (data.compiler_error || "").trim();
+      var compileText = clean(asText(data.stderr)).trim();
 
-      if (compileError) {
-        showError(data.compiler_error);
+      if (data.timedOut) {
+        showError("La compilation a pris trop de temps. Ton code est peut-être trop long.");
+        setStatus("Délai dépassé.");
+        return;
+      }
+
+      if (data.code !== 0) {
+        if (compileText) {
+          showError(compileText);
+        } else {
+          showError("La compilation a échoué.");
+        }
         setStatus("Erreur de compilation.");
         return;
       }
 
-      var text = (data.program_output || "") + (data.program_error || "");
+      var exec = data.execResult;
+
+      if (!exec) {
+        serviceDown();
+        return;
+      }
+
+      if (exec.timedOut) {
+        showError("Ton programme a pris trop de temps. Regarde tes boucles : une boucle sans fin bloque le programme.");
+        setStatus("Programme arrêté.");
+        return;
+      }
+
+      var text = clean(asText(exec.stdout)) + clean(asText(exec.stderr));
 
       if (!text) {
-        text = (data.compiler_message || "").trim() || "(Le programme n'a rien affiché.)";
+        text = "(Le programme n'a rien affiché.)";
       }
 
       outEl.textContent = text;
 
-      if (data.status && data.status !== "0") {
-        setStatus("Le programme a échoué. Code de sortie : " + data.status + ".");
+      if (exec.code && exec.code !== 0) {
+        setStatus("Le programme a échoué. Code de sortie : " + exec.code + ".");
       } else {
         setStatus("Programme terminé.");
       }
     } catch (e) {
       if (e.name === "AbortError") {
-        showError("Le serveur ne répond pas. Réessaie dans un moment.");
+        showError("Le compilateur en ligne met trop de temps à répondre. Réessaie dans un moment.");
         setStatus("Délai dépassé.");
       } else {
-        showError("Impossible de joindre le compilateur en ligne (wandbox.org).\nVérifie ta connexion Internet, puis réessaie.\nTu peux aussi installer un compilateur sur ton ordinateur.");
-        setStatus("Service injoignable.");
+        serviceDown();
       }
     } finally {
       clearTimeout(timer);

@@ -1,5 +1,10 @@
 # Apprendre le C — l'essentiel
 
+[![Licence : GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+[![Langages : HTML, CSS, JS](https://img.shields.io/badge/langages-HTML%20%7C%20CSS%20%7C%20JS-orange)](#)
+[![Site en ligne](https://img.shields.io/badge/site-en%20ligne-2ea44f)](https://anix-123.github.io/apprendre-le-c/)
+[![Dernier commit](https://img.shields.io/github/last-commit/Anix-123/apprendre-le-c?label=mise%20%C3%A0%20jour)](https://github.com/Anix-123/apprendre-le-c/commits/main)
+
 Un cours de C court et pratique, pour les débutants. Douze chapitres. Des exemples, des exercices et un quiz. Rien de plus.
 
 **Site :** https://anix-123.github.io/apprendre-le-c/

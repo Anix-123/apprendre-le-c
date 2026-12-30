@@ -1,0 +1,31 @@
+name: Organize once
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  move:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move files and update links
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          os.makedirs('assets', exist_ok=True)
+          for f in ['style.css', 'script.js', 'compilateur.js']:
+              if os.path.exists(f):
+                  subprocess.run(['git', 'mv', f, 'assets/' + f], check=True)
+          pat = re.compile(r'(?<!assets/)(style\.css|script\.js|compilateur\.js)')
+          for fn in os.listdir('.'):
+              if os.path.isfile(fn) and fn.endswith(('.html', '.md')):
+                  s = open(fn, encoding='utf-8').read()
+                  s2 = pat.sub(lambda m: 'assets/' + m.group(1), s)
+                  if s2 != s:
+                      open(fn, 'w', encoding='utf-8').write(s2)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: déplacer style.css, script.js et compilateur.js dans assets/"
+          git push

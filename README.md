@@ -53,12 +53,12 @@ index.html      les 12 chapitres
 installer.html  installer un compilateur
 corriges.html   les corrigés des exercices
 compilateur.html le compilateur en ligne
-style.css       le style
-script.js       la navigation, la progression, les quiz
-compilateur.js  le code du compilateur en ligne
+assets/style.css       le style
+assets/script.js       la navigation, la progression, les quiz
+assets/compilateur.js  le code du compilateur en ligne
 ```
 
-La progression est gardée dans le navigateur (`localStorage`). Les quiz sont dans `script.js`. Chaque question a 3 réponses possibles. Un clic donne le résultat et la bonne réponse.
+La progression est gardée dans le navigateur (`localStorage`). Les quiz sont dans `assets/script.js`. Chaque question a 3 réponses possibles. Un clic donne le résultat et la bonne réponse.
 
 ## Compiler les exemples
 

@@ -34,6 +34,7 @@ Chaque chapitre a un exemple de code, une liste « À retenir », un exercice av
 - `index.html` : les 12 chapitres
 - `installer.html` : installer un compilateur (Windows, macOS, Linux)
 - `corriges.html` : les 12 corrigés, avec le code complet
+- `compilateur.html` : le compilateur en ligne
 
 ## Utiliser le site
 
@@ -48,11 +49,13 @@ Puis ouvre `http://localhost:8000`.
 ## Structure
 
 ```
-index.html     les 12 chapitres
-installer.html installer un compilateur
-corriges.html  les corrigés des exercices
-style.css      le style
-script.js      la navigation, la progression, les quiz
+index.html      les 12 chapitres
+installer.html  installer un compilateur
+corriges.html   les corrigés des exercices
+compilateur.html le compilateur en ligne
+style.css       le style
+script.js       la navigation, la progression, les quiz
+compilateur.js  le code du compilateur en ligne
 ```
 
 La progression est gardée dans le navigateur (`localStorage`). Les quiz sont dans `script.js`. Chaque question a 3 réponses possibles. Un clic donne le résultat et la bonne réponse.
